@@ -140,7 +140,8 @@ function blocos() {
     [...grupos.keys()].sort((a, b) => contas.get(b).capacidade_dia - contas.get(a).capacidade_dia || grupos.get(b).length - grupos.get(a).length).forEach((conta) => {
       const c = contas.get(conta);
       const gl = [...grupos.get(conta)].sort((a, b) => ult(a) - ult(b) || a.carteira.localeCompare(b.carteira, 'pt-BR'));
-      if (!/não informada/i.test(c.conta)) {
+      // Toda BM tem cabeçalho próprio, inclusive a que o MKTZap não nomeia (08/12: sem ele o Grupo DNR parecia da BM de cima)
+      {
         const trb = tb.insertRow(); trb.className = 'bm'; const tdb = trb.insertCell(); tdb.colSpan = COLS.length;
         const b = document.createElement('b'); b.textContent = c.conta;
         const sm = document.createElement('small'); sm.textContent = c.conta_id ? `ID ${c.conta_id}` : '';
